@@ -22,7 +22,7 @@ case "$project" in
     release_tag='^v[0-9]+\.[0-9]+\.[0-9]+(-beta[0-9]+)?(-amd64|-arm64)?$'
     ;;
   display-control)
-    source='ghcr.io/twtcloud/display-control-preview'
+    source='ghcr.io/twtcloud/display-control'
     pinned_digest='sha256:4dde7cdd37cc76518b577ab37caf56d677bd9575e6ddf8496b60ae1a63b4c917'
     source_tags=$'0.8.3-beta.1\nbeta'
     release_tag='^(0\.8\.3-beta\.1|beta)$'
@@ -32,7 +32,6 @@ case "$project" in
 esac
 
 case "$project:$registry" in
-  display-control:ghcr) destination="$source" ;;
   *:ghcr) destination="ghcr.io/twtcloud/$project" ;;
   *:dockerhub) destination="docker.io/twtcloud/$project" ;;
   *) echo "Unknown registry: $registry" >&2; exit 2 ;;
