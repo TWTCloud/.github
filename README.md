@@ -4,6 +4,13 @@ This repository contains the [public TWT Cloud organization profile](https://git
 
 Read the profile in [English](profile/README.md) or [French](profile/README.fr.md).
 
+## Display Control
+
+Display Control pairs a web controller with agents for Linux kiosks and digital signage.
+The `dev-v26.48.1` development preview is available for `linux/amd64`.
+
+[Container guide](https://github.com/TWTCloud/.github/tree/main/display-control) · [Exact release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
+
 ## Container image mirrors
 
 The [manual registry workflow](https://github.com/TWTCloud/.github/actions/workflows/mirror-public-images.yml)
