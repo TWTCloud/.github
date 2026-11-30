@@ -3,3 +3,21 @@
 This repository contains the [public TWT Cloud organization profile](https://github.com/TWTCloud).
 
 Read the profile in [English](profile/README.md) or [French](profile/README.fr.md).
+
+## Container image mirrors
+
+The [manual registry workflow](https://github.com/TWTCloud/.github/actions/workflows/mirror-public-images.yml)
+copies existing Caddy Cloudflare, Proxmox Datacenter Manager, and PXE Tools release
+tags to the `twtcloud` namespace. It preserves platform manifests and checks
+the digest at the destination. Existing tags with a different digest require
+inspection before a copy can proceed.
+
+Select a registry and run the dry run to see the tags and digests. A GitHub
+Container Registry run uses the workflow token. A Docker Hub run needs a
+repository secret named `DOCKERHUB_TWTCLOUD_TOKEN` with push rights to the three
+public repositories. Set `DOCKERHUB_TWTCLOUD_USERNAME` if the token uses a login
+other than `twtcloud`.
+
+GitHub packages created by the workflow must be made public in package
+settings. Each mirrored repository should be accessible with an anonymous
+pull before its address is included in installation instructions.
