@@ -1,0 +1,83 @@
+name: Mirror public project images
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/mirror-public-images.yml"
+      - "scripts/*mirror-project-images.sh"
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Destination registry
+        required: true
+        type: choice
+        options: [ghcr, dockerhub]
+        default: ghcr
+      dry_run:
+        description: List release tags and digests without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*mirror-project-images.sh
+      - run: bash scripts/test-mirror-project-images.sh
+
+  mirror:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [caddy-cloudflare, proxmox-datacenter-manager, pxe-tools]
+    concurrency:
+      group: mirror-${{ inputs.registry }}-${{ matrix.project }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install verified registry client
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/regclient/regclient/releases/download/v0.11.7/regctl-linux-amd64 \
+            -o "$RUNNER_TEMP/regctl"
+          printf '%s  %s\n' 3737fbbdd791e04e7a831640b681f3397a376498e80e2ad9b1b2d27296f239bc \
+            "$RUNNER_TEMP/regctl" | sha256sum --check
+          chmod u+x "$RUNNER_TEMP/regctl"
+          printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Sign in to GitHub Container Registry
+        if: inputs.registry == 'ghcr' && !inputs.dry_run && matrix.project != 'pxe-tools'
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Sign in to Docker Hub
+        if: inputs.registry == 'dockerhub' && !inputs.dry_run
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TWTCLOUD_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_TWTCLOUD_USERNAME || 'twtcloud' }}
+        run: |
+          if [[ -z "$DOCKERHUB_TOKEN" ]]; then
+            echo 'Configure DOCKERHUB_TWTCLOUD_TOKEN with push access to the TWTCloud Docker Hub repositories.' >&2
+            exit 1
+          fi
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Mirror and verify published manifests
+        env:
+          PROJECT: ${{ matrix.project }}
+          REGISTRY: ${{ inputs.registry }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: bash scripts/mirror-project-images.sh "$PROJECT" "$REGISTRY" "$DRY_RUN"
