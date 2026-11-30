@@ -11,7 +11,7 @@ on:
         description: Images to mirror
         required: true
         type: choice
-        options: [catalog, display-control]
+        options: [catalog, caddy-cloudflare, display-control]
         default: catalog
       registry:
         description: Destination registry
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: ${{ fromJSON(inputs.project == 'display-control' && '["display-control"]' || '["caddy-cloudflare", "proxmox-datacenter-manager", "pxe-tools"]') }}
+        project: ${{ fromJSON(inputs.project == 'catalog' && '["caddy-cloudflare", "proxmox-datacenter-manager", "pxe-tools"]' || format('["{0}"]', inputs.project)) }}
     concurrency:
       group: mirror-${{ inputs.registry }}-${{ matrix.project }}
       cancel-in-progress: false

@@ -4,12 +4,17 @@ This repository contains the [public TWT Cloud organization profile](https://git
 
 Read the profile in [English](profile/README.md) or [French](profile/README.fr.md).
 
-## Beta tags
+## Public image tags
 
-Versioned beta images for TWT Cloud projects use `vMAJOR.MINOR.PATCH-betaN`.
-PXE Tools uses tags such as `v0.1.0-beta44` and Display Control uses
-`v0.8.3-beta1`. A tag such as `v0.1.0-beta44-arm64` selects a single-architecture
-image. When available, `beta` selects the current public beta.
+Use `vMAJOR.MINOR.PATCH` for a stable release and `vMAJOR.MINOR.PATCH-betaN`
+for a beta. For example, `v2.11.9` selects a stable Caddy Cloudflare release
+and `v0.1.0-beta44` selects a PXE Tools beta. Suffixes such as `-arm64` select
+a single-architecture image when published. Channel tags such as `beta` and
+`latest` can move between releases.
+
+The Caddy Cloudflare mirror adds a `v` alias to each complete upstream version
+and retains the original tags. Proxmox Datacenter Manager uses its upstream
+version tags.
 
 ## Display Control
 
