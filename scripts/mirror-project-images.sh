@@ -41,6 +41,7 @@ if [[ -z "$pinned_digest" ]]; then
   source_tags="$(regctl tag ls "$source")"
 fi
 tags=()
+source_names=()
 digests=()
 
 while IFS= read -r tag; do
@@ -55,7 +56,21 @@ while IFS= read -r tag; do
     exit 1
   fi
   tags+=("$tag")
+  source_names+=("$tag")
   digests+=("$digest")
+  if [[ "$project" == caddy-cloudflare && "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    versioned_tag="v$tag"
+    if grep -Fxq "$versioned_tag" <<< "$source_tags"; then
+      if [[ "$(regctl manifest head "$source:$versioned_tag")" != "$digest" ]]; then
+        echo "Source tags $source:$tag and $source:$versioned_tag have different digests" >&2
+        exit 1
+      fi
+    else
+      tags+=("$versioned_tag")
+      source_names+=("$tag")
+      digests+=("$digest")
+    fi
+  fi
 done <<< "$source_tags"
 
 if (( ${#tags[@]} == 0 )); then
@@ -66,7 +81,7 @@ fi
 for i in "${!tags[@]}"; do
   target="$destination:${tags[$i]}"
   digest="${digests[$i]}"
-  printf '%s:%s -> %s (%s)\n' "$source" "${tags[$i]}" "$target" "$digest"
+  printf '%s:%s -> %s (%s)\n' "$source" "${source_names[$i]}" "$target" "$digest"
   [[ "$dry_run" == false && "$source" != "$destination" ]] || continue
 
   if current="$(regctl manifest head "$target" 2>&1)"; then
