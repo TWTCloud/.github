@@ -23,9 +23,9 @@ case "$project" in
     ;;
   display-control)
     source='ghcr.io/twtcloud/display-control-preview'
-    pinned_digest='sha256:03e70df671437010ed79a1c6867fdcaabeacc658ec145db4bc0842c7f0459480'
-    source_tags=$'dev-v26.48.1\nsha-407a648'
-    release_tag='^(dev-v26\.48\.1|sha-407a648)$'
+    pinned_digest='sha256:4dde7cdd37cc76518b577ab37caf56d677bd9575e6ddf8496b60ae1a63b4c917'
+    source_tags=$'0.8.3-beta.1\nbeta'
+    release_tag='^(0\.8\.3-beta\.1|beta)$'
     copy_flags=(--digest-tags=false --referrers=false)
     ;;
   *) echo "Unknown project: $project" >&2; exit 2 ;;

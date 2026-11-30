@@ -7,7 +7,7 @@ trap 'rm -rf "$work"' EXIT
 export MIRROR_FIXTURE="$work"
 digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 export MIRROR_DIGEST="$digest"
-export DISPLAY_DIGEST=sha256:03e70df671437010ed79a1c6867fdcaabeacc658ec145db4bc0842c7f0459480
+export DISPLAY_DIGEST=sha256:4dde7cdd37cc76518b577ab37caf56d677bd9575e6ddf8496b60ae1a63b4c917
 cat > "$work/regctl" <<'MOCK'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -28,8 +28,8 @@ case "$1 $2" in
           exit 1
         fi
         ;;
-      ghcr.io/twtcloud/display-control-preview:dev-v26.48.1) printf '%s\n' "$DISPLAY_DIGEST" ;;
-      ghcr.io/twtcloud/display-control-preview:sha-407a648)
+      ghcr.io/twtcloud/display-control-preview:0.8.3-beta.1) printf '%s\n' "$DISPLAY_DIGEST" ;;
+      ghcr.io/twtcloud/display-control-preview:beta)
         if [[ -e "$MIRROR_FIXTURE/display-source-changed" ]]; then
           printf '%s\n' "$MIRROR_DIGEST"
         else
@@ -55,7 +55,7 @@ case "$1 $2" in
         [[ "$source" == "ghcr.io/williamboglietti/caddy-cloudflare@$MIRROR_DIGEST" ]]
         expected="$MIRROR_DIGEST"
         ;;
-      docker.io/twtcloud/display-control:dev-v26.48.1|docker.io/twtcloud/display-control:sha-407a648)
+      docker.io/twtcloud/display-control:0.8.3-beta.1|docker.io/twtcloud/display-control:beta)
         [[ "$source" == "ghcr.io/twtcloud/display-control-preview@$DISPLAY_DIGEST" ]]
         [[ "$3 $4" == '--digest-tags=false --referrers=false' ]]
         expected="$DISPLAY_DIGEST"
@@ -98,6 +98,6 @@ test "$(wc -l < "$work/copied" | tr -d ' ')" = 2
 rm "$work/display-source-changed"
 
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub false
-test "$(cat "$work/dev-v26.48.1")" = "$DISPLAY_DIGEST"
-test "$(cat "$work/sha-407a648")" = "$DISPLAY_DIGEST"
+test "$(cat "$work/0.8.3-beta.1")" = "$DISPLAY_DIGEST"
+test "$(cat "$work/beta")" = "$DISPLAY_DIGEST"
 test "$(wc -l < "$work/copied" | tr -d ' ')" = 4

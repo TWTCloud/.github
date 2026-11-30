@@ -7,9 +7,9 @@ Read the profile in [English](profile/README.md) or [French](profile/README.fr.m
 ## Display Control
 
 Display Control pairs a web controller with agents for Linux kiosks and digital signage.
-The `dev-v26.48.1` development preview is available for `linux/amd64`.
+The public beta `0.8.3-beta.1` is available for `linux/amd64`.
 
-[Container guide](https://github.com/TWTCloud/.github/tree/main/display-control) · [Exact release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
+[Beta guide](https://github.com/TWTCloud/.github/tree/main/display-control) · [Beta release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1) · [Earlier release sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
 
 ## Container image mirrors
 
@@ -32,7 +32,7 @@ pull before its address is included in installation instructions.
 ### Display Control on Docker Hub
 
 Select `display-control` and `dockerhub` in the workflow to verify or mirror the
-two tags for `dev-v26.48.1`. The workflow checks both tags against the approved
+tags `beta` and `0.8.3-beta.1`. The workflow checks both tags against the approved
 digest and refuses to replace a destination tag with different contents.
 
 Create `twtcloud/display-control` as a public Docker Hub repository and grant

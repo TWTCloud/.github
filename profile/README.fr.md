@@ -12,7 +12,7 @@ TWT Cloud développe des logiciels et des outils d’infrastructure pour les adm
 | --- | --- | --- |
 | [PXE Tools](https://github.com/TWTCloud/pxe-tools) | Démarre des machines par le réseau et provisionne Debian. Le projet est en bêta. | [Installation et documentation](https://www.pxetools.com/) |
 | [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Parcourt et exécute des scripts depuis des dossiers locaux, des index HTTP et des dépôts GitHub publics. | [Installer MyEasyToolkit](https://www.myeasytoolkit.com/fr) |
-| [Display Control](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md) | Gère des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Version de développement. | [Image et sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1) |
+| [Display Control](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md) | Gère des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Bêta publique. | [Télécharger la bêta](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md#t%C3%A9l%C3%A9charger-la-b%C3%AAta) |
 
 ## Images d’infrastructure
 
