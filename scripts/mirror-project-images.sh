@@ -9,6 +9,8 @@ fi
 project="$1"
 registry="$2"
 dry_run="$3"
+pinned_digest=''
+copy_flags=(--digest-tags --referrers)
 
 case "$project" in
   caddy-cloudflare|proxmox-datacenter-manager)
@@ -19,16 +21,26 @@ case "$project" in
     source="ghcr.io/twtcloud/$project"
     release_tag='^v[0-9]+\.[0-9]+\.[0-9]+(-beta[0-9]+)?(-amd64|-arm64)?$'
     ;;
+  display-control)
+    source='ghcr.io/twtcloud/display-control-preview'
+    pinned_digest='sha256:03e70df671437010ed79a1c6867fdcaabeacc658ec145db4bc0842c7f0459480'
+    source_tags=$'dev-v26.48.1\nsha-407a648'
+    release_tag='^(dev-v26\.48\.1|sha-407a648)$'
+    copy_flags=(--digest-tags=false --referrers=false)
+    ;;
   *) echo "Unknown project: $project" >&2; exit 2 ;;
 esac
 
-case "$registry" in
-  ghcr) destination="ghcr.io/twtcloud/$project" ;;
-  dockerhub) destination="docker.io/twtcloud/$project" ;;
+case "$project:$registry" in
+  display-control:ghcr) destination="$source" ;;
+  *:ghcr) destination="ghcr.io/twtcloud/$project" ;;
+  *:dockerhub) destination="docker.io/twtcloud/$project" ;;
   *) echo "Unknown registry: $registry" >&2; exit 2 ;;
 esac
 
-source_tags="$(regctl tag ls "$source")"
+if [[ -z "$pinned_digest" ]]; then
+  source_tags="$(regctl tag ls "$source")"
+fi
 tags=()
 digests=()
 
@@ -37,6 +49,10 @@ while IFS= read -r tag; do
   digest="$(regctl manifest head "$source:$tag")"
   if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
     echo "Unexpected manifest digest for $source:$tag" >&2
+    exit 1
+  fi
+  if [[ -n "$pinned_digest" && "$digest" != "$pinned_digest" ]]; then
+    echo "Source tag differs from the reviewed digest: $source:$tag" >&2
     exit 1
   fi
   tags+=("$tag")
@@ -72,7 +88,7 @@ fi
 for i in "${!tags[@]}"; do
   target="$destination:${tags[$i]}"
   digest="${digests[$i]}"
-  regctl image copy --digest-tags --referrers "$source@$digest" "$target"
+  regctl image copy "${copy_flags[@]}" "$source@$digest" "$target"
   actual="$(regctl manifest head "$target")"
   if [[ "$actual" != "$digest" ]]; then
     echo "Digest mismatch after copying $target" >&2
