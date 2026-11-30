@@ -7,6 +7,12 @@ on:
       - "scripts/*mirror-project-images.sh"
   workflow_dispatch:
     inputs:
+      project:
+        description: Images to mirror
+        required: true
+        type: choice
+        options: [catalog, display-control]
+        default: catalog
       registry:
         description: Destination registry
         required: true
@@ -42,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [caddy-cloudflare, proxmox-datacenter-manager, pxe-tools]
+        project: ${{ fromJSON(inputs.project == 'display-control' && '["display-control"]' || '["caddy-cloudflare", "proxmox-datacenter-manager", "pxe-tools"]') }}
     concurrency:
       group: mirror-${{ inputs.registry }}-${{ matrix.project }}
       cancel-in-progress: false
@@ -60,18 +66,29 @@ jobs:
           chmod u+x "$RUNNER_TEMP/regctl"
           printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Sign in to GitHub Container Registry
-        if: inputs.registry == 'ghcr' && !inputs.dry_run && matrix.project != 'pxe-tools'
+        if: inputs.registry == 'ghcr' && !inputs.dry_run && matrix.project != 'pxe-tools' && matrix.project != 'display-control'
         env:
           REGISTRY_TOKEN: ${{ github.token }}
         run: printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
       - name: Sign in to Docker Hub
-        if: inputs.registry == 'dockerhub' && !inputs.dry_run
+        if: inputs.registry == 'dockerhub' && !inputs.dry_run && matrix.project != 'display-control'
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TWTCLOUD_TOKEN }}
           DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_TWTCLOUD_USERNAME || 'twtcloud' }}
         run: |
           if [[ -z "$DOCKERHUB_TOKEN" ]]; then
             echo 'Configure DOCKERHUB_TWTCLOUD_TOKEN with push access to the TWTCloud Docker Hub repositories.' >&2
+            exit 1
+          fi
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Sign in to Docker Hub for Display Control
+        if: inputs.registry == 'dockerhub' && !inputs.dry_run && matrix.project == 'display-control'
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_DISPLAY_CONTROL_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_DISPLAY_CONTROL_USERNAME || 'twtcloud' }}
+        run: |
+          if [[ -z "$DOCKERHUB_TOKEN" ]]; then
+            echo 'Configure DOCKERHUB_DISPLAY_CONTROL_TOKEN with push access to twtcloud/display-control.' >&2
             exit 1
           fi
           printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin

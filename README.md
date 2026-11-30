@@ -28,3 +28,17 @@ other than `twtcloud`.
 GitHub packages created by the workflow must be made public in package
 settings. Each mirrored repository should be accessible with an anonymous
 pull before its address is included in installation instructions.
+
+### Display Control on Docker Hub
+
+Select `display-control` and `dockerhub` in the workflow to verify or mirror the
+two tags for `dev-v26.48.1`. The workflow checks both tags against the approved
+digest and refuses to replace a destination tag with different contents.
+
+Create `twtcloud/display-control` as a public Docker Hub repository and grant
+an organization access token Image Push access to that repository. Store it as
+the `DOCKERHUB_DISPLAY_CONTROL_TOKEN` Actions secret in this repository. Set
+`DOCKERHUB_DISPLAY_CONTROL_USERNAME` when the token uses a login other than
+`twtcloud`.
+
+[Docker Hub overview and settings](display-control/DOCKER_HUB.md)
