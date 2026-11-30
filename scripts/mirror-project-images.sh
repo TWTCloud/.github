@@ -9,6 +9,7 @@ fi
 project="$1"
 registry="$2"
 dry_run="$3"
+version_tag='v[0-9]+\.[0-9]+\.[0-9]+'
 pinned_digest=''
 copy_flags=(--digest-tags --referrers)
 
@@ -19,13 +20,13 @@ case "$project" in
     ;;
   pxe-tools)
     source="ghcr.io/twtcloud/$project"
-    release_tag='^v[0-9]+\.[0-9]+\.[0-9]+(-beta[0-9]+)?(-amd64|-arm64)?$'
+    release_tag="^${version_tag}(-beta[0-9]+)?(-amd64|-arm64)?$"
     ;;
   display-control)
     source='ghcr.io/twtcloud/display-control'
     pinned_digest='sha256:4dde7cdd37cc76518b577ab37caf56d677bd9575e6ddf8496b60ae1a63b4c917'
-    source_tags=$'0.8.3-beta.1\nbeta'
-    release_tag='^(0\.8\.3-beta\.1|beta)$'
+    source_tags=$'v0.8.3-beta1\nbeta'
+    release_tag="^(${version_tag}-beta[0-9]+|beta)$"
     copy_flags=(--digest-tags=false --referrers=false)
     ;;
   *) echo "Unknown project: $project" >&2; exit 2 ;;

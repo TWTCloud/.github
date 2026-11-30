@@ -12,14 +12,14 @@ La bêta publique est disponible pour **Linux sur x86-64** (`linux/amd64`). La m
 docker pull ghcr.io/twtcloud/display-control:beta
 ```
 
-Le tag `0.8.3-beta.1` sélectionne cette édition. Son empreinte figure dans la publication pour les déploiements qui doivent rester figés.
+Le tag `v0.8.3-beta1` sélectionne cette édition. Son empreinte figure dans la publication pour les déploiements qui doivent rester figés.
 
 ```sh
-docker pull ghcr.io/twtcloud/display-control:0.8.3-beta.1
+docker pull ghcr.io/twtcloud/display-control:v0.8.3-beta1
 ```
 
 ## Code source et licences
 
-L’application Display Control est distribuée sous licence **AGPL-3.0-only**. Les composants tiers conservent leurs licences respectives. Les sources de l’application et des paquets Debian, les notices et les sommes SHA-256 sont disponibles dans la [publication `0.8.3-beta.1`](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1). [Sources de l’édition précédente](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
+L’application Display Control est distribuée sous licence **AGPL-3.0-only**. Les composants tiers conservent leurs licences respectives. Les sources de l’application et des paquets Debian, les notices et les sommes SHA-256 sont disponibles dans la [publication `v0.8.3-beta1`](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1). [Sources de l’édition précédente](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
 
 [GitHub Container Registry](https://github.com/orgs/TWTCloud/packages/container/package/display-control) · [Contacter TWT Cloud](https://www.twtcloud.com/fr/)

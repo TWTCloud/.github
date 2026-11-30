@@ -26,7 +26,7 @@ docker pull twtcloud/display-control:beta
 | Tag | Purpose |
 | --- | --- |
 | `beta` | Current public beta. |
-| `0.8.3-beta.1` | This edition of the beta. |
+| `v0.8.3-beta1` | This edition of the beta. |
 
 The release page records the manifest digest for pinned deployments.
 

@@ -4,10 +4,17 @@ This repository contains the [public TWT Cloud organization profile](https://git
 
 Read the profile in [English](profile/README.md) or [French](profile/README.fr.md).
 
+## Beta tags
+
+Versioned beta images for TWT Cloud projects use `vMAJOR.MINOR.PATCH-betaN`.
+PXE Tools uses tags such as `v0.1.0-beta44` and Display Control uses
+`v0.8.3-beta1`. A tag such as `v0.1.0-beta44-arm64` selects a single-architecture
+image. When available, `beta` selects the current public beta.
+
 ## Display Control
 
 Display Control pairs a web controller with agents for Linux kiosks and digital signage.
-The public beta `0.8.3-beta.1` is available for `linux/amd64`.
+The public beta `v0.8.3-beta1` is available for `linux/amd64`.
 
 [Beta guide](https://github.com/TWTCloud/.github/tree/main/display-control) · [Beta release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1) · [Earlier release sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
 
@@ -32,7 +39,7 @@ pull before its address is included in installation instructions.
 ### Display Control on Docker Hub
 
 Select `display-control` and `dockerhub` in the workflow to verify or mirror the
-tags `beta` and `0.8.3-beta.1`. The workflow checks both tags against the approved
+tags `beta` and `v0.8.3-beta1`. The workflow checks both tags against the approved
 digest and refuses to replace a destination tag with different contents.
 
 Create `twtcloud/display-control` as a public Docker Hub repository and grant
