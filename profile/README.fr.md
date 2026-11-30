@@ -17,7 +17,7 @@ TWT Cloud développe des logiciels et des outils d’infrastructure pour les adm
 
 | Projet | À quoi il sert | Démarrer |
 | --- | --- | --- |
-| [Caddy Cloudflare](https://github.com/TWTCloud/caddy-cloudflare) | Image Caddy multiarchitecture avec prise en charge du challenge DNS-01 via Cloudflare. | [Guide de démarrage](https://github.com/TWTCloud/caddy-cloudflare#quick-start) |
-| [Proxmox Datacenter Manager](https://github.com/TWTCloud/Proxmox-Datacenter-Manager) | Packaging non officiel en conteneur amd64 pour les homelabs et les essais. | [Guide de démarrage](https://github.com/TWTCloud/Proxmox-Datacenter-Manager#quick-start) |
+| [Caddy Cloudflare](https://github.com/TWTCloud/caddy-cloudflare) | Image Caddy multiarchitecture avec prise en charge du challenge DNS-01 via Cloudflare. | [Guide de démarrage](https://github.com/TWTCloud/caddy-cloudflare#readme) |
+| [Proxmox Datacenter Manager](https://github.com/TWTCloud/Proxmox-Datacenter-Manager) | Packaging non officiel en conteneur amd64 pour les homelabs et les essais. | [Guide de démarrage](https://github.com/TWTCloud/Proxmox-Datacenter-Manager#readme) |
 
 Pour obtenir de l’aide sur un projet, consultez sa documentation et ses issues. Pour signaler une faille de sécurité, suivez les instructions de signalement privé du dépôt concerné.
