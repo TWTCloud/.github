@@ -34,4 +34,4 @@ The release page records the manifest digest for pinned deployments.
 
 The application is licensed under **AGPL-3.0-only**. The release links to the corresponding application source, Debian source archives, third-party notices and SHA-256 checksums. [Download the sources](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1)
 
-[GitHub Container Registry](https://github.com/orgs/TWTCloud/packages/container/package/display-control-preview) · [Documentation en français](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md) · [Contact TWT Cloud](https://www.twtcloud.com/en/)
+[GitHub Container Registry](https://github.com/orgs/TWTCloud/packages/container/package/display-control) · [Documentation en français](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md) · [Contact TWT Cloud](https://www.twtcloud.com/en/)

@@ -28,8 +28,8 @@ case "$1 $2" in
           exit 1
         fi
         ;;
-      ghcr.io/twtcloud/display-control-preview:0.8.3-beta.1) printf '%s\n' "$DISPLAY_DIGEST" ;;
-      ghcr.io/twtcloud/display-control-preview:beta)
+      ghcr.io/twtcloud/display-control:0.8.3-beta.1) printf '%s\n' "$DISPLAY_DIGEST" ;;
+      ghcr.io/twtcloud/display-control:beta)
         if [[ -e "$MIRROR_FIXTURE/display-source-changed" ]]; then
           printf '%s\n' "$MIRROR_DIGEST"
         else
@@ -56,7 +56,7 @@ case "$1 $2" in
         expected="$MIRROR_DIGEST"
         ;;
       docker.io/twtcloud/display-control:0.8.3-beta.1|docker.io/twtcloud/display-control:beta)
-        [[ "$source" == "ghcr.io/twtcloud/display-control-preview@$DISPLAY_DIGEST" ]]
+        [[ "$source" == "ghcr.io/twtcloud/display-control@$DISPLAY_DIGEST" ]]
         [[ "$3 $4" == '--digest-tags=false --referrers=false' ]]
         expected="$DISPLAY_DIGEST"
         ;;

@@ -9,17 +9,17 @@ Display Control gives operators a web controller for managing Linux kiosks and d
 The public beta is available for **Linux on x86-64** (`linux/amd64`). The same image contains the controller and the display agent. Set `DISPLAY_ROLE` to `server` for the controller or `client` for the display agent.
 
 ```sh
-docker pull ghcr.io/twtcloud/display-control-preview:beta
+docker pull ghcr.io/twtcloud/display-control:beta
 ```
 
 Use `0.8.3-beta.1` to select this edition explicitly. The release page records its manifest digest for pinned deployments.
 
 ```sh
-docker pull ghcr.io/twtcloud/display-control-preview:0.8.3-beta.1
+docker pull ghcr.io/twtcloud/display-control:0.8.3-beta.1
 ```
 
 ## Source code and licenses
 
 The Display Control application is licensed under **AGPL-3.0-only**. Bundled third-party components keep their respective licenses. Download the corresponding application sources, third-party notices, Debian sources, and SHA-256 checksums from the [release for `0.8.3-beta.1`](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1). [Earlier release sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
 
-[GitHub Container Registry](https://github.com/orgs/TWTCloud/packages/container/package/display-control-preview) · [Contact TWT Cloud](https://www.twtcloud.com/en/)
+[GitHub Container Registry](https://github.com/orgs/TWTCloud/packages/container/package/display-control) · [Contact TWT Cloud](https://www.twtcloud.com/en/)
