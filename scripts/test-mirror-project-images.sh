@@ -14,9 +14,13 @@ set -euo pipefail
 case "$1 $2" in
   'tag ls')
     printf '%s\n' '2.11.9' 'latest' 'candidate-123-amd64'
+    if [[ -e "$MIRROR_FIXTURE/caddy-prefixed-conflict" ]]; then
+      printf '%s\n' 'v2.11.9'
+    fi
     ;;
   'manifest head')
     case "$3" in
+      ghcr.io/williamboglietti/caddy-cloudflare:v2.11.9) printf 'sha256:%064d\n' 0 ;;
       ghcr.io/williamboglietti/caddy-cloudflare:*) printf '%s\n' "$MIRROR_DIGEST" ;;
       ghcr.io/twtcloud/caddy-cloudflare:*)
         if [[ -e "$MIRROR_FIXTURE/conflict" ]]; then
@@ -74,30 +78,37 @@ export PATH="$work:$PATH"
 bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true
 test ! -e "$work/copied"
 bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr false
-test "$(wc -l < "$work/copied" | tr -d ' ')" = 2
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
 test -s "$work/latest"
 test -s "$work/2.11.9"
+test "$(cat "$work/v2.11.9")" = "$MIRROR_DIGEST"
 test ! -e "$work/candidate-123-amd64"
 touch "$work/conflict"
 if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr false; then
   echo 'A conflicting tag should block the mirror.' >&2
   exit 1
 fi
-test "$(wc -l < "$work/copied" | tr -d ' ')" = 2
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
+
+touch "$work/caddy-prefixed-conflict"
+if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true; then
+  echo 'Conflicting Caddy source tags should block alias creation.' >&2
+  exit 1
+fi
 
 bash "$root/scripts/mirror-project-images.sh" display-control ghcr false
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub true
-test "$(wc -l < "$work/copied" | tr -d ' ')" = 2
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
 
 touch "$work/display-source-changed"
 if bash "$root/scripts/mirror-project-images.sh" display-control dockerhub false; then
   echo 'A changed Display Control source tag should block both copies.' >&2
   exit 1
 fi
-test "$(wc -l < "$work/copied" | tr -d ' ')" = 2
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
 rm "$work/display-source-changed"
 
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub false
 test "$(cat "$work/0.8.3-beta.1")" = "$DISPLAY_DIGEST"
 test "$(cat "$work/beta")" = "$DISPLAY_DIGEST"
-test "$(wc -l < "$work/copied" | tr -d ' ')" = 4
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 5
