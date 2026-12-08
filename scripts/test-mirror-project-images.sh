@@ -13,15 +13,27 @@ cat > "$work/regctl" <<'MOCK'
 set -euo pipefail
 case "$1 $2" in
   'tag ls')
-    printf '%s\n' '2.11.9' 'latest' 'candidate-123-amd64'
-    if [[ -e "$MIRROR_FIXTURE/caddy-prefixed-conflict" ]]; then
-      printf '%s\n' 'v2.11.9'
-    fi
+    case "$3" in
+      ghcr.io/williamboglietti/caddy-cloudflare)
+        printf '%s\n' '2.11.9' 'latest' 'candidate-123-amd64'
+        if [[ -e "$MIRROR_FIXTURE/caddy-prefixed-conflict" ]]; then
+          printf '%s\n' 'v2.11.9'
+        fi
+        ;;
+      ghcr.io/twtcloud/pxe-tools)
+        printf '%s\n' 'v0.1.0-beta44' 'v0.1.0-beta44-amd64' 'v0.1.0-beta44-arm64' \
+          'v0.1.0-beta.44' '0.1.0-beta44'
+        ;;
+      *) exit 2 ;;
+    esac
     ;;
   'manifest head')
     case "$3" in
       ghcr.io/williamboglietti/caddy-cloudflare:v2.11.9) printf 'sha256:%064d\n' 0 ;;
       ghcr.io/williamboglietti/caddy-cloudflare:*) printf '%s\n' "$MIRROR_DIGEST" ;;
+      ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44|ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44-amd64|ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44-arm64)
+        printf '%s\n' "$MIRROR_DIGEST"
+        ;;
       ghcr.io/twtcloud/caddy-cloudflare:*)
         if [[ -e "$MIRROR_FIXTURE/conflict" ]]; then
           printf 'sha256:%064d\n' 0
@@ -32,7 +44,7 @@ case "$1 $2" in
           exit 1
         fi
         ;;
-      ghcr.io/twtcloud/display-control:0.8.3-beta.1) printf '%s\n' "$DISPLAY_DIGEST" ;;
+      ghcr.io/twtcloud/display-control:v0.8.3-beta1) printf '%s\n' "$DISPLAY_DIGEST" ;;
       ghcr.io/twtcloud/display-control:beta)
         if [[ -e "$MIRROR_FIXTURE/display-source-changed" ]]; then
           printf '%s\n' "$MIRROR_DIGEST"
@@ -59,7 +71,7 @@ case "$1 $2" in
         [[ "$source" == "ghcr.io/williamboglietti/caddy-cloudflare@$MIRROR_DIGEST" ]]
         expected="$MIRROR_DIGEST"
         ;;
-      docker.io/twtcloud/display-control:0.8.3-beta.1|docker.io/twtcloud/display-control:beta)
+      docker.io/twtcloud/display-control:v0.8.3-beta1|docker.io/twtcloud/display-control:beta)
         [[ "$source" == "ghcr.io/twtcloud/display-control@$DISPLAY_DIGEST" ]]
         [[ "$3 $4" == '--digest-tags=false --referrers=false' ]]
         expected="$DISPLAY_DIGEST"
@@ -96,6 +108,12 @@ if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true; the
   exit 1
 fi
 
+pxe_output=$(bash "$root/scripts/mirror-project-images.sh" pxe-tools ghcr true)
+for tag in v0.1.0-beta44 v0.1.0-beta44-amd64 v0.1.0-beta44-arm64; do
+  grep -Fq "ghcr.io/twtcloud/pxe-tools:$tag ->" <<< "$pxe_output"
+done
+test "$(wc -l <<< "$pxe_output" | tr -d ' ')" = 3
+
 bash "$root/scripts/mirror-project-images.sh" display-control ghcr false
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub true
 test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
@@ -109,6 +127,6 @@ test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
 rm "$work/display-source-changed"
 
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub false
-test "$(cat "$work/0.8.3-beta.1")" = "$DISPLAY_DIGEST"
+test "$(cat "$work/v0.8.3-beta1")" = "$DISPLAY_DIGEST"
 test "$(cat "$work/beta")" = "$DISPLAY_DIGEST"
 test "$(wc -l < "$work/copied" | tr -d ' ')" = 5
