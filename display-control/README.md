@@ -1,5 +1,7 @@
 # Display Control
 
+[Public source repository](https://github.com/TWTCloud/Display-Control).
+
 [Version française](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md)
 
 Display Control gives operators a web controller for managing Linux kiosks and digital signage. The controller manages screens and their content. An agent on each display host runs the kiosk player and reports its status.

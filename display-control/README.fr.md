@@ -1,5 +1,7 @@
 # Display Control
 
+[Dépôt public des sources](https://github.com/TWTCloud/Display-Control).
+
 [English version](https://github.com/TWTCloud/.github/tree/main/display-control)
 
 Display Control permet de gérer des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Le contrôleur gère les écrans et leurs contenus. Un agent installé sur chaque machine d’affichage lance le lecteur de la borne et remonte son état.
