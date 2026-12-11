@@ -15,11 +15,7 @@ copy_flags=(--digest-tags --referrers)
 
 case "$project" in
   caddy-cloudflare|proxmox-datacenter-manager)
-    case "$registry" in
-      ghcr) source="ghcr.io/williamboglietti/$project" ;;
-      dockerhub) source="docker.io/williamboglietti/$project" ;;
-      *) echo "Unknown registry: $registry" >&2; exit 2 ;;
-    esac
+    source="ghcr.io/williamboglietti/$project"
     release_tag='^(latest|v?[0-9]+(\.[0-9]+){0,2})$'
     ;;
   pxe-tools)

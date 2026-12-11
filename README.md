@@ -31,10 +31,12 @@ tags to the `twtcloud` namespace. It preserves platform manifests and checks
 the digest at the destination. Existing tags with a different digest require
 inspection before a copy can proceed.
 
-For Docker Hub, the Caddy Cloudflare and Proxmox Datacenter Manager mirrors read
-the release tags from their historical Docker Hub repositories. Select either
-project individually to migrate it. Caddy build candidate tags stay out of the
-release mirror.
+The historical Docker Hub releases of Caddy Cloudflare and Proxmox Datacenter
+Manager are now available under `twtcloud`. The migration preserved the release
+digests and the per-platform manifests. The `candidate-*` tags used in Caddy CI
+were excluded.
+
+[Caddy Cloudflare on Docker Hub](https://hub.docker.com/r/twtcloud/caddy-cloudflare) · [Proxmox Datacenter Manager on Docker Hub](https://hub.docker.com/r/twtcloud/proxmox-datacenter-manager)
 
 Select a registry and run the dry run to see the tags and digests. A GitHub
 Container Registry run uses the workflow token. A Docker Hub run needs a

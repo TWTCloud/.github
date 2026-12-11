@@ -20,12 +20,6 @@ case "$1 $2" in
           printf '%s\n' 'v2.11.9'
         fi
         ;;
-      docker.io/williamboglietti/caddy-cloudflare)
-        printf '%s\n' '2.11.9' '2.11' '2' 'latest' 'candidate-123-amd64'
-        ;;
-      docker.io/williamboglietti/proxmox-datacenter-manager)
-        printf '%s\n' '1.1.10' '1.1' 'latest' 'unreleased'
-        ;;
       ghcr.io/twtcloud/pxe-tools)
         printf '%s\n' 'v0.1.0-beta44' 'v0.1.0-beta44-amd64' 'v0.1.0-beta44-arm64' \
           'v0.1.0-beta.44' '0.1.0-beta44'
@@ -37,9 +31,6 @@ case "$1 $2" in
     case "$3" in
       ghcr.io/williamboglietti/caddy-cloudflare:v2.11.9) printf 'sha256:%064d\n' 0 ;;
       ghcr.io/williamboglietti/caddy-cloudflare:*) printf '%s\n' "$MIRROR_DIGEST" ;;
-      docker.io/williamboglietti/caddy-cloudflare:*|docker.io/williamboglietti/proxmox-datacenter-manager:*)
-        printf '%s\n' "$MIRROR_DIGEST"
-        ;;
       ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44|ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44-amd64|ghcr.io/twtcloud/pxe-tools:v0.1.0-beta44-arm64)
         printf '%s\n' "$MIRROR_DIGEST"
         ;;
@@ -122,19 +113,6 @@ for tag in v0.1.0-beta44 v0.1.0-beta44-amd64 v0.1.0-beta44-arm64; do
   grep -Fq "ghcr.io/twtcloud/pxe-tools:$tag ->" <<< "$pxe_output"
 done
 test "$(wc -l <<< "$pxe_output" | tr -d ' ')" = 3
-
-caddy_output=$(bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare dockerhub true)
-for tag in 2.11.9 v2.11.9 2.11 2 latest; do
-  grep -Fq " -> docker.io/twtcloud/caddy-cloudflare:$tag (" <<< "$caddy_output"
-done
-grep -Fq 'docker.io/williamboglietti/caddy-cloudflare:2.11.9 ->' <<< "$caddy_output"
-test "$(wc -l <<< "$caddy_output" | tr -d ' ')" = 5
-
-pdm_output=$(bash "$root/scripts/mirror-project-images.sh" proxmox-datacenter-manager dockerhub true)
-for tag in 1.1.10 1.1 latest; do
-  grep -Fq "docker.io/williamboglietti/proxmox-datacenter-manager:$tag -> docker.io/twtcloud/proxmox-datacenter-manager:$tag (" <<< "$pdm_output"
-done
-test "$(wc -l <<< "$pdm_output" | tr -d ' ')" = 3
 
 bash "$root/scripts/mirror-project-images.sh" display-control ghcr false
 bash "$root/scripts/mirror-project-images.sh" display-control dockerhub true
