@@ -11,7 +11,7 @@ on:
         description: Images to mirror
         required: true
         type: choice
-        options: [catalog, caddy-cloudflare, display-control]
+        options: [catalog, caddy-cloudflare, proxmox-datacenter-manager, display-control]
         default: catalog
       registry:
         description: Destination registry
