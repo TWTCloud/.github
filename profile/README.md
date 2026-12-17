@@ -2,7 +2,7 @@
 
 [Version française](https://github.com/TWTCloud/.github/blob/main/profile/README.fr.md)
 
-TWT Cloud develops software and infrastructure tools for system administrators, developers, and teams. The public projects below cover network provisioning, script execution, and deployable infrastructure images.
+TWT Cloud develops software and infrastructure tools for system administrators, developers, and teams. The public projects below cover network provisioning, script execution, service monitoring, and deployable infrastructure images.
 
 [Visit TWT Cloud](https://www.twtcloud.com/en/) for information about our services and how to get in touch.
 
@@ -11,8 +11,10 @@ TWT Cloud develops software and infrastructure tools for system administrators, 
 | Project | What it does | Get started |
 | --- | --- | --- |
 | [PXE Tools](https://github.com/TWTCloud/pxe-tools) | Boots machines over the network and provisions Debian. Currently in beta. | [Installation and documentation](https://www.pxetools.com/) |
+| [PXE Tools configuration template](https://github.com/TWTCloud/pxe-tools-config-template) | Starting point for the private Git repository that holds your PXE Tools Ansible playbooks and exported presets. | [Connect it to PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template#connect-it-to-pxe-tools) |
 | [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Browses and runs scripts from local folders, HTTP indexes, and public GitHub repositories. | [Install MyEasyToolkit](https://www.myeasytoolkit.com/en) |
 | [Display Control](https://github.com/TWTCloud/Display-Control) | Manages Linux kiosks and digital signage from a web controller. Public beta. | [Download the beta](https://github.com/TWTCloud/.github/tree/main/display-control#get-the-beta) |
+| [status-page](https://github.com/TWTCloud/status-page) | Self-hosted monitoring service and status page, shipped as one container image for amd64 and arm64. | [Start with Docker](https://github.com/TWTCloud/status-page#start-with-docker) |
 
 ## Infrastructure images
 

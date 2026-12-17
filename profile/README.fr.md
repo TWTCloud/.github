@@ -2,7 +2,7 @@
 
 [English version](https://github.com/TWTCloud)
 
-TWT Cloud développe des logiciels et des outils d’infrastructure pour les administrateurs système, les développeurs et les équipes techniques. Les projets publics ci-dessous couvrent le déploiement par le réseau, l’exécution de scripts et les images d’infrastructure.
+TWT Cloud développe des logiciels et des outils d’infrastructure pour les administrateurs système, les développeurs et les équipes techniques. Les projets publics ci-dessous couvrent le déploiement par le réseau, l’exécution de scripts, la supervision de services et les images d’infrastructure.
 
 [Découvrez TWT Cloud](https://www.twtcloud.com/fr/) pour en savoir plus sur nos services et nous contacter.
 
@@ -11,8 +11,10 @@ TWT Cloud développe des logiciels et des outils d’infrastructure pour les adm
 | Projet | À quoi il sert | Démarrer |
 | --- | --- | --- |
 | [PXE Tools](https://github.com/TWTCloud/pxe-tools) | Démarre des machines par le réseau et provisionne Debian. Le projet est en bêta. | [Installation et documentation](https://www.pxetools.com/) |
+| [Modèle de configuration PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template/blob/main/README.fr.md) | Point de départ du dépôt Git privé qui contient vos playbooks Ansible et vos modèles (presets) PXE Tools exportés. | [Brancher le dépôt à PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template/blob/main/README.fr.md#brancher-le-d%C3%A9p%C3%B4t-%C3%A0-pxe-tools) |
 | [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Parcourt et exécute des scripts depuis des dossiers locaux, des index HTTP et des dépôts GitHub publics. | [Installer MyEasyToolkit](https://www.myeasytoolkit.com/fr) |
 | [Display Control](https://github.com/TWTCloud/Display-Control) | Gère des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Bêta publique. | [Télécharger la bêta](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md#t%C3%A9l%C3%A9charger-la-b%C3%AAta) |
+| [status-page](https://github.com/TWTCloud/status-page) | Service de supervision et page d’état à héberger soi-même, livrés dans une seule image de conteneur amd64 et arm64. | [Démarrer avec Docker (en anglais)](https://github.com/TWTCloud/status-page#start-with-docker) |
 
 ## Images d’infrastructure
 
