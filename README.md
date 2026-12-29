@@ -55,12 +55,12 @@ curl -fsS -H "Authorization: Bearer $token" "https://ghcr.io/v2/$image/tags/list
 curl -fsS "https://hub.docker.com/v2/repositories/$image/tags?page_size=100" | jq -r '.results[].name'
 ```
 
-## Display Control
+## TWT Cast
 
-Display Control pairs a web controller with agents for Linux kiosks and digital signage.
-The public beta `v0.8.3-beta1` is available for `linux/amd64`.
+TWT Cast pairs a web controller with agents for Linux kiosks and digital signage.
+The [current installation guide](https://github.com/TWTCloud/twt-cast/blob/main/docs/installation.en.md) covers the public beta for `linux/amd64`.
 
-[Beta guide](https://github.com/TWTCloud/.github/tree/main/display-control) · [Beta release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1) · [Earlier release sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1)
+Display Control was the former name. Its [0.8.3 beta release and corresponding sources](https://github.com/TWTCloud/.github/releases/tag/display-control-v0.8.3-beta.1) and [earlier release sources](https://github.com/TWTCloud/.github/releases/tag/display-control-dev-v26.48.1) remain available. Existing operators can follow the [migration guide](https://github.com/TWTCloud/twt-cast/blob/main/docs/passage-twt-cast.md).
 
 ## Container image mirrors
 

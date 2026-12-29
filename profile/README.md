@@ -12,9 +12,9 @@ TWT Cloud develops software and infrastructure tools for system administrators, 
 | --- | --- | --- |
 | [PXE Tools](https://github.com/TWTCloud/pxe-tools) | Boots machines over the network and provisions Debian. Currently in beta. | [Installation and documentation](https://www.pxetools.com/) |
 | [PXE Tools configuration template](https://github.com/TWTCloud/pxe-tools-config-template) | Starting point for the private Git repository that holds your PXE Tools Ansible playbooks and exported presets. | [Connect it to PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template#connect-it-to-pxe-tools) |
-| [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Browses and runs scripts from local folders, HTTP indexes, and public GitHub repositories. | [Install MyEasyToolkit](https://www.myeasytoolkit.com/en) |
-| [Display Control](https://github.com/TWTCloud/Display-Control) | Manages Linux kiosks and digital signage from a web controller. Public beta. | [Download the beta](https://github.com/TWTCloud/.github/tree/main/display-control#get-the-beta) |
-| [status-page](https://github.com/TWTCloud/status-page) | Self-hosted monitoring service and status page, shipped as one container image for amd64 and arm64. | [Start with Docker](https://github.com/TWTCloud/status-page#start-with-docker) |
+| [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Browses and runs scripts from local folders and HTTP indexes. | [Install MyEasyToolkit](https://www.myeasytoolkit.com/en) |
+| [TWT Cast](https://github.com/TWTCloud/twt-cast) | Manages Linux kiosks and digital signage from a web controller. Public beta. | [Install the beta](https://github.com/TWTCloud/twt-cast/blob/main/docs/installation.en.md) |
+| [TWT Status](https://github.com/TWTCloud/twt-status) | Self-hosted monitoring and status pages for amd64 and arm64. | [Start with Docker](https://github.com/TWTCloud/twt-status#start-with-docker) |
 
 ## Infrastructure images
 

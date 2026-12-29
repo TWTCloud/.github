@@ -12,9 +12,9 @@ TWT Cloud développe des logiciels et des outils d’infrastructure pour les adm
 | --- | --- | --- |
 | [PXE Tools](https://github.com/TWTCloud/pxe-tools) | Démarre des machines par le réseau et provisionne Debian. Le projet est en bêta. | [Installation et documentation](https://www.pxetools.com/) |
 | [Modèle de configuration PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template/blob/main/README.fr.md) | Point de départ du dépôt Git privé qui contient vos playbooks Ansible et vos modèles (presets) PXE Tools exportés. | [Brancher le dépôt à PXE Tools](https://github.com/TWTCloud/pxe-tools-config-template/blob/main/README.fr.md#brancher-le-d%C3%A9p%C3%B4t-%C3%A0-pxe-tools) |
-| [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Parcourt et exécute des scripts depuis des dossiers locaux, des index HTTP et des dépôts GitHub publics. | [Installer MyEasyToolkit](https://www.myeasytoolkit.com/fr) |
-| [Display Control](https://github.com/TWTCloud/Display-Control) | Gère des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Bêta publique. | [Télécharger la bêta](https://github.com/TWTCloud/.github/blob/main/display-control/README.fr.md#t%C3%A9l%C3%A9charger-la-b%C3%AAta) |
-| [status-page](https://github.com/TWTCloud/status-page) | Service de supervision et page d’état à héberger soi-même, livrés dans une seule image de conteneur amd64 et arm64. | [Démarrer avec Docker (en anglais)](https://github.com/TWTCloud/status-page#start-with-docker) |
+| [MyEasyToolkit](https://github.com/TWTCloud/MyEasyToolkit) | Parcourt et exécute des scripts depuis des dossiers locaux et des index HTTP. | [Installer MyEasyToolkit](https://www.myeasytoolkit.com/fr) |
+| [TWT Cast](https://github.com/TWTCloud/twt-cast) | Gère des bornes Linux et des écrans d’affichage dynamique depuis un contrôleur web. Bêta publique. | [Installer la bêta](https://github.com/TWTCloud/twt-cast/blob/main/docs/installation.fr.md) |
+| [TWT Status](https://github.com/TWTCloud/twt-status) | Supervision et pages d’état à héberger soi-même, sur amd64 et arm64. | [Démarrer avec Docker](https://github.com/TWTCloud/twt-status/blob/main/docs/operations/onboarding.fr.md) |
 
 ## Images d’infrastructure
 
