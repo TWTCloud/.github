@@ -77,8 +77,10 @@ were excluded.
 
 [Caddy Cloudflare on Docker Hub](https://hub.docker.com/r/twtcloud/caddy-cloudflare) · [Proxmox Datacenter Manager on Docker Hub](https://hub.docker.com/r/twtcloud/proxmox-datacenter-manager)
 
-Select a registry and run the dry run to see the tags and digests. A GitHub
-Container Registry run uses the workflow token. A Docker Hub run needs a
+Select a registry and run the dry run to see the tags and digests and check
+the destination anonymously. The dry run fails if a destination tag has a
+different digest or the destination cannot be checked. A GitHub Container
+Registry copy uses the workflow token. A Docker Hub copy needs a
 repository secret named `DOCKERHUB_TWTCLOUD_TOKEN` with push rights to the three
 public repositories. Set `DOCKERHUB_TWTCLOUD_USERNAME` if the token uses a login
 other than `twtcloud`.
