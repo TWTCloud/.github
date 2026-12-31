@@ -35,7 +35,10 @@ case "$1 $2" in
         printf '%s\n' "$MIRROR_DIGEST"
         ;;
       ghcr.io/twtcloud/caddy-cloudflare:*)
-        if [[ -e "$MIRROR_FIXTURE/conflict" ]]; then
+        if [[ -e "$MIRROR_FIXTURE/registry-read-error" ]]; then
+          echo 'denied: 403 Forbidden' >&2
+          exit 1
+        elif [[ -e "$MIRROR_FIXTURE/conflict" ]]; then
           printf 'sha256:%064d\n' 0
         elif [[ -f "$MIRROR_FIXTURE/${3##*:}" ]]; then
           cat "$MIRROR_FIXTURE/${3##*:}"
@@ -95,12 +98,28 @@ test -s "$work/latest"
 test -s "$work/2.11.9"
 test "$(cat "$work/v2.11.9")" = "$MIRROR_DIGEST"
 test ! -e "$work/candidate-123-amd64"
+bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
+
 touch "$work/conflict"
+if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true; then
+  echo 'A conflicting destination tag should fail the dry run.' >&2
+  exit 1
+fi
 if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr false; then
   echo 'A conflicting tag should block the mirror.' >&2
   exit 1
 fi
 test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
+rm "$work/conflict"
+
+touch "$work/registry-read-error"
+if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true; then
+  echo 'A destination read failure should fail the dry run.' >&2
+  exit 1
+fi
+test "$(wc -l < "$work/copied" | tr -d ' ')" = 3
+rm "$work/registry-read-error"
 
 touch "$work/caddy-prefixed-conflict"
 if bash "$root/scripts/mirror-project-images.sh" caddy-cloudflare ghcr true; then

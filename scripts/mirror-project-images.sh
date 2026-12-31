@@ -83,8 +83,15 @@ for i in "${!tags[@]}"; do
   target="$destination:${tags[$i]}"
   digest="${digests[$i]}"
   printf '%s:%s -> %s (%s)\n' "$source" "${source_names[$i]}" "$target" "$digest"
-  [[ "$dry_run" == false && "$source" != "$destination" ]] || continue
+done
 
+if [[ "$source" == "$destination" ]]; then
+  exit 0
+fi
+
+for i in "${!tags[@]}"; do
+  target="$destination:${tags[$i]}"
+  digest="${digests[$i]}"
   if current="$(regctl manifest head "$target" 2>&1)"; then
     if [[ "$current" != "$digest" ]]; then
       echo "Destination tag already points to a different digest: $target" >&2
@@ -96,7 +103,7 @@ for i in "${!tags[@]}"; do
   fi
 done
 
-if [[ "$dry_run" == true || "$source" == "$destination" ]]; then
+if [[ "$dry_run" == true ]]; then
   exit 0
 fi
 
